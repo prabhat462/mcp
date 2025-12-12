@@ -1,0 +1,49 @@
+# Example configuration file
+# Copy this to application.yml and update with your actual values
+
+spring:
+  application:
+    name: mcp-server
+  
+  datasource:
+    url: jdbc:mysql://localhost:3306/your_database?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: your_username
+    password: your_password
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+
+chromadb:
+  host: localhost
+  port: 8000
+  scheme: http
+  collection-name: code-collection
+
+opensearch:
+  host: localhost
+  port: 9200
+  scheme: http
+  username: 
+  password: 
+  log-index: logs-*
+  default-size: 100
+
+llm:
+  api-url: http://localhost:11434/api/generate
+  model: llama2
+  timeout: 30000
+
+server:
+  port: 8080
+
+logging:
+  level:
+    com.hackathon: DEBUG
+    org.springframework: INFO
+

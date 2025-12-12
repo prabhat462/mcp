@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: mcp-server
+  
+  datasource:
+    url: jdbc:mysql://localhost:3306/${DB_NAME:testdb}?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:password}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+
+chromadb:
+  host: ${CHROMADB_HOST:localhost}
+  port: ${CHROMADB_PORT:8000}
+  scheme: ${CHROMADB_SCHEME:http}
+  collection-name: ${CHROMADB_COLLECTION:code-collection}
+
+opensearch:
+  host: ${OPENSEARCH_HOST:localhost}
+  port: ${OPENSEARCH_PORT:9200}
+  scheme: ${OPENSEARCH_SCHEME:http}
+  username: ${OPENSEARCH_USERNAME:}
+  password: ${OPENSEARCH_PASSWORD:}
+  log-index: ${OPENSEARCH_LOG_INDEX:logs-*}
+  default-size: ${OPENSEARCH_DEFAULT_SIZE:100}
+
+llm:
+  api-url: ${LLM_API_URL:http://localhost:11434/api/generate}
+  model: ${LLM_MODEL:llama2}
+  timeout: 30000
+
+server:
+  port: ${SERVER_PORT:8080}
+
+logging:
+  level:
+    com.hackathon: DEBUG
+    org.springframework: INFO
+

@@ -1,0 +1,14 @@
+﻿service_name,aws_region,host_type,instance_type,app_instances,db_type,db_size_gb,today_max_tps,verified_tps_per_instance,total_tps_supported,avg_latency_ms,error_rate_pct,cpu_util_pct,memory_util_pct,autoscaling_enabled,min_instances,max_instances,cost_per_hour_per_instance,storage_iops,read_replicas,cache_type,cache_size_gb,cache_tps,dependencies,projected_peak_tps,recommended_instances_for_peak,scale_buffer_pct
+api-gateway,us-east-1,EKS,m5.large (node),10,none,0,1500,200,2000,80,0.2,65,60,TRUE,5,50,0.15,3000,2,redis,20,5000,"auth-service,rate-limiter",5000,25,0.25
+auth-service,us-east-1,EC2,c5.large,8,postgres,120,900,120,960,60,0.1,55,50,TRUE,4,40,0.12,4000,1,redis,10,1500,user-db,3000,25,0.25
+card-processor,us-east-1,EC2,c5.xlarge,6,none,0,720,120,720,200,0.5,75,70,TRUE,3,20,0.25,2000,0,redis,5,800,payment-gateway,2000,17,0.3
+payment-gateway,us-east-1,EKS,m5.xlarge (node),12,mysql,500,2400,220,2640,150,0.3,70,65,TRUE,6,60,0.3,5000,2,memcached,50,6000,"card-processor,ledger-service,fraud-service",7000,32,0.3
+ledger-service,us-west-2,EC2,r5.large,4,postgres,350,400,100,400,120,0.05,60,55,FALSE,4,8,0.4,1000,1,none,0,0,payment-gateway,1200,12,0.2
+fraud-service,us-east-1,EKS,m5.large (node),5,redis,50,500,90,450,300,0.8,85,80,TRUE,2,20,0.4,1500,0,redis,10,1200,"auth-service,ml-model",1500,17,0.35
+notification-service,us-east-1,Lambda,--,200,none,0,1200,30,6000,250,0.02,30,25,TRUE,100,1000,0.001,0,0,sns,0,0,none,1000,34,0.2
+upi-switch,ap-south-1,EC2,c5.large,3,none,0,270,90,270,110,0.15,60,50,FALSE,1,6,0.1,1500,0,redis,5,600,auth-service,800,9,0.2
+netbank-switch,ap-south-1,EC2,c5.large,2,none,0,180,90,180,130,0.25,70,60,FALSE,1,4,0.1,1000,0,none,0,0,auth-service,300,4,0.15
+wallet-service,us-east-2,EKS,m5.large (node),4,dynamodb,80,320,80,320,100,0.12,50,45,TRUE,2,16,0.2,500,2,redis,8,400,auth-service,600,8,0.15
+user-db,us-east-1,RDS,db.r5.large,3,postgres,1024,0,0,0,15,0.01,25,30,FALSE,1,3,0.5,6000,2,none,0,0,"ledger-service,auth-service",0,,0.2
+payment-db,us-east-1,RDS,db.r5.xlarge,4,mysql,2048,0,0,0,20,0.02,30,35,FALSE,2,6,0.8,8000,2,none,0,0,payment-gateway,0,,0.25
+cache-main,us-east-1,ElastiCache,cache.m5.large,2,redis,100,0,0,0,5,0.01,20,25,TRUE,1,4,0.4,10000,0,redis,200,10000,"api-gateway,auth-service",0,,0.25
